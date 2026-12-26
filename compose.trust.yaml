@@ -1,0 +1,8 @@
+# For build environments with an organization-managed public CA bundle.
+services:
+  yunyu:
+    build:
+      secrets: [ca_bundle]
+secrets:
+  ca_bundle:
+    file: ${YUNYU_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}

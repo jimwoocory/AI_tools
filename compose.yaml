@@ -1,0 +1,19 @@
+services:
+  yunyu:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      YUNYU_PASSWORD: ${YUNYU_PASSWORD:-}
+      YUNYU_DATA_DIR: ${YUNYU_DOCKER_DATA_DIR:-/app/data}
+      YUNYU_SECRET: ${YUNYU_SECRET:-}
+      YUNYU_PROVIDERS: ${YUNYU_PROVIDERS:-}
+      YUNYU_HOSTS: ${YUNYU_HOSTS:-}
+    volumes:
+      - workspace:/app/data
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  workspace:
